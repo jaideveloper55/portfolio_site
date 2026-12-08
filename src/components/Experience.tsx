@@ -140,8 +140,8 @@ export default function Experience() {
                   <path d="M8 2.5v7.5m0 0L5 7m3 3l3-3M3 12.5h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 <span className="whitespace-nowrap">
-                  <span className="sm:hidden">Résumé</span>
-                  <span className="hidden sm:inline">Download résumé</span> (PDF)
+                  <span className="sm:hidden">Resume</span>
+                  <span className="hidden sm:inline">Download Resume</span> (PDF)
                 </span>
               </ButtonLink>
               <ButtonLink href={profile.linkedin} variant="ghost">

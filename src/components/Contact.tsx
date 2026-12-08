@@ -170,7 +170,7 @@ export default function Contact() {
             <div className="mt-7 grid gap-5 sm:grid-cols-2">
               <label className="block text-sm font-semibold text-ink">
                 Your name
-                <input className={field} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder="Priya Raman" />
+                <input className={field} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder="Arjun Kumar" />
               </label>
               <label className="block text-sm font-semibold text-ink">
                 Email
@@ -181,7 +181,7 @@ export default function Contact() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   autoComplete="email"
-                  placeholder="priya@company.com"
+                  placeholder="arjun@company.com"
                 />
               </label>
             </div>

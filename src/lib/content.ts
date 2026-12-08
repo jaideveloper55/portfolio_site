@@ -24,7 +24,7 @@ export const heroCopy: Record<
   hire: {
     lede:
       "3+ years shipping production React and TypeScript. I owned the frontend of a B2B SaaS from first commit to release, then built and ran a live CRM end to end on my own.",
-    primary: { label: "Download résumé", href: profile.resume },
+    primary: { label: "Download Resume", href: profile.resume },
     secondary: { label: "See selected work", href: "#work" },
   },
   project: {

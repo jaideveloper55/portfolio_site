@@ -6,7 +6,7 @@ import type { Mode } from "@/lib/content";
 
 // `short` is shown on very narrow phones so both options stay on one line
 const options: { value: Mode; label: string; short: string }[] = [
-  { value: "hire", label: "I'm hiring", short: "I'm hiring" },
+  { value: "hire", label: "I'm a recruiter", short: "Recruiter" },
   { value: "project", label: "I need something built", short: "Need something built" },
 ];
 
