@@ -198,7 +198,7 @@ export function BeverageMock() {
         <div className="grid grid-cols-[1.15fr_1fr] items-center gap-2">
           <div className="min-w-0">
             <span className="inline-block rounded-full border border-white/10 px-2 py-0.5 text-[8.5px] tracking-[0.12em] text-[#f3dc9b]">ROYAL BEVERAGE</span>
-            <p className="display mt-2 text-[17px] font-extrabold leading-[1.02] text-[#f7f2e8] sm:text-[22px]">
+            <p className="display mt-2 text-[17px] font-bold leading-[1.02] text-[#f7f2e8] sm:text-[22px]">
               Pop the cap.
               <br />
               <span className="text-[#d9b35b]">Feel the chill.</span>

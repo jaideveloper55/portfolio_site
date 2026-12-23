@@ -10,6 +10,7 @@ import { facts, heroCopy, layers, profile, type Mode } from "@/lib/content";
 import { useMode } from "./ModeProvider";
 import { useReducedMotion } from "@/lib/hooks";
 import ModeSwitch from "./ModeSwitch";
+import WhenNear from "./WhenNear";
 import { ButtonLink } from "./ui";
 import { TechMarquee, TechRow } from "./TechIcons";
 import { techByLayer } from "@/lib/techStack";
@@ -25,10 +26,11 @@ const usedIn: Record<string, string> = {
   delivery: "CRM, marketing site",
 };
 
-// What the headline cycles through, tuned to who is reading
+// What the headline cycles through, tuned to who is reading.
+// Every phrase has to read well before "from database to deployed."
 const rotating: Record<Mode, string[]> = {
-  hire: ["the whole product", "React frontends", "SaaS dashboards", "NestJS APIs"],
-  project: ["the whole product", "CRMs", "ERPs and billing", "lead-gen websites", "Shopify stores"],
+  hire: ["the whole product", "web apps", "CRMs and ERPs", "admin portals"],
+  project: ["the whole product", "CRMs", "ERPs with billing", "admin portals", "web apps"],
 };
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -64,7 +66,7 @@ function Rotator({ words, reduced }: { words: string[]; reduced: boolean }) {
       ref={box}
       aria-hidden
       className="relative inline-block whitespace-nowrap text-cobalt transition-[width] duration-500 ease-out-expo [clip-path:inset(0_-4px)]"
-      style={{ width: `${words[0].length * 0.52}em` }}
+      style={{ width: `${words[0].length * 0.58}em` }}
     >
       {/* in-flow copy keeps the phrase on the text baseline */}
       <span className="invisible">{words[i]}</span>
@@ -104,6 +106,8 @@ export default function Hero() {
         const split = SplitText.create(".hero-name", { type: "chars", mask: "chars" });
         const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
         tl.from(".hero-fade", { autoAlpha: 0, y: 16, duration: 0.9, stagger: 0.06 }, 0.1)
+          // the intro text only slides: hiding it would delay the page's largest paint
+          .from(".hero-rise", { y: 16, duration: 0.9 }, 0.3)
           .from(split.chars, { yPercent: 110, duration: 1, stagger: 0.03 }, 0.2)
           .from(".hero-stage", { autoAlpha: 0, scale: 0.94, duration: 1.4 }, 0.1);
         return () => split.revert();
@@ -144,8 +148,11 @@ export default function Hero() {
   );
 
   // Crossfade the lede when the reader switches mode
+  const shownMode = useRef(mode);
   useGSAP(
     () => {
+      if (shownMode.current === mode) return; // nothing to crossfade on first load
+      shownMode.current = mode;
       if (reduced) return;
       gsap.fromTo(".hero-lede", { autoAlpha: 0.2, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" });
     },
@@ -175,12 +182,11 @@ export default function Hero() {
             </p>
             <p
               aria-hidden
-              className="hero-name wordmark mt-1 whitespace-nowrap text-[clamp(3rem,4.2vw+1rem,5rem)] text-ink"
-              style={{ fontVariationSettings: '"wdth" 74' }}
+              className="hero-name wordmark mt-1 whitespace-nowrap text-[clamp(2.6rem,3.4vw+1rem,4.25rem)] text-ink"
             >
               Jai Ganesh
             </p>
-            <p aria-hidden className="hero-fade display mt-3 text-[clamp(1.35rem,1.1vw+0.95rem,2rem)] font-semibold leading-[1.15] text-ink-2">
+            <p aria-hidden className="hero-fade display mt-3 text-[clamp(1.2rem,0.9vw+0.9rem,1.75rem)] font-semibold leading-[1.3] text-ink-2">
               I build <Rotator key={mode} words={rotating[mode]} reduced={reduced} />
               <br />
               from database to deployed.
@@ -190,7 +196,7 @@ export default function Hero() {
               <ModeSwitch />
             </div>
 
-            <p className="hero-fade mt-4 max-w-[50ch] text-[1rem] leading-relaxed text-slate sm:text-[1.05rem]" aria-live="polite">
+            <p className="hero-rise mt-4 max-w-[50ch] text-[1rem] leading-relaxed text-slate sm:text-[1.05rem]" aria-live="polite">
               <span className="hero-lede block">{copy.lede}</span>
             </p>
 
@@ -227,7 +233,7 @@ export default function Hero() {
                 <p className="text-sm font-medium text-cobalt">
                   Layer {i + 1} of {layers.length}
                 </p>
-                <h2 className="display mt-2 text-[clamp(2.6rem,2.6vw+1.4rem,4rem)] font-extrabold text-ink" style={{ fontVariationSettings: '"wdth" 82' }}>
+                <h2 className="display mt-2 text-[clamp(2.2rem,2.2vw+1.2rem,3.4rem)] font-bold text-ink">
                   {l.name}
                 </h2>
                 <p className="mt-4 max-w-[44ch] text-[1.05rem] text-slate">{l.detail}</p>
@@ -240,7 +246,9 @@ export default function Hero() {
 
         {/* Right column: 3D stack with each layer's tools orbiting it */}
         <div className="hero-stage relative h-[46vh] min-h-[340px] md:h-[min(80vh,740px)]">
-          <StackScene className="absolute inset-0" progress={progress} active={active} reduced={reduced} />
+          <WhenNear className="absolute inset-0" margin="0px">
+            <StackScene className="absolute inset-0" progress={progress} active={active} reduced={reduced} />
+          </WhenNear>
         </div>
       </div>
 

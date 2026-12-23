@@ -6,6 +6,7 @@ import { needs, profile } from "@/lib/content";
 import { useReducedMotion } from "@/lib/hooks";
 import { useMode } from "./ModeProvider";
 import { Arrow } from "./ui";
+import WhenNear from "./WhenNear";
 
 const ModelSlot = dynamic(() => import("./three/ModelSlot"), { ssr: false });
 
@@ -61,7 +62,7 @@ export default function Contact() {
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
           <div className="flex flex-col">
-            <h2 id="contact-title" className="wordmark text-[clamp(2.4rem,3.4vw+1rem,4.25rem)] !leading-[0.95] text-ink" style={{ fontVariationSettings: '"wdth" 70' }}>
+            <h2 id="contact-title" className="wordmark text-[clamp(2rem,2.4vw+1rem,3.25rem)] text-ink">
               {isRole ? "Let's talk about the role." : "Let's build it."}
             </h2>
             <p className="mt-6 max-w-[46ch] text-lg text-slate">
@@ -70,13 +71,15 @@ export default function Contact() {
                 : "Tell me what slows your business down. I reply within a day with questions or a rough plan."}
             </p>
 
-            <ModelSlot
-              model="envelope"
-              label="3D envelope that opens, slides out a letter that says Hi Jai, and closes again, circled by Email, WhatsApp, LinkedIn and GitHub icons you can click"
-              className="mt-4 h-[280px] cursor-grab active:cursor-grabbing sm:h-[330px]"
-              reduced={reduced}
-              camera={{ position: [0, 0.6, 6.8], fov: 32 }}
-            />
+            <WhenNear className="mt-4 h-[280px] sm:h-[330px]">
+              <ModelSlot
+                model="envelope"
+                label="3D envelope that opens, slides out a letter that says Hi Jai, and closes again, circled by Email, WhatsApp, LinkedIn and GitHub icons you can click"
+                className="h-full cursor-grab active:cursor-grabbing"
+                reduced={reduced}
+                camera={{ position: [0, 0.6, 6.8], fov: 32 }}
+              />
+            </WhenNear>
 
             <dl className="mt-auto grid gap-5 border-t border-line pt-7 sm:grid-cols-2">
               <div className="sm:col-span-2">

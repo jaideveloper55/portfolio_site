@@ -27,8 +27,8 @@
   --color-night: #16181d;
   --color-night-2: #1f2228;
 
-  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -71,8 +71,8 @@ html {
 
 body {
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.65;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   background: var(--color-paper);
@@ -92,16 +92,15 @@ body {
 
 .display {
   font-family: var(--font-display);
-  letter-spacing: -0.022em;
-  line-height: 0.95;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .wordmark {
   font-family: var(--font-display);
-  font-weight: 850;
+  font-weight: 700;
   letter-spacing: -0.03em;
-  word-spacing: 0.02em;
-  line-height: 0.86;
+  line-height: 1.1;
 }
 
 .link-underline {

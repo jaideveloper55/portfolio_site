@@ -1,5 +1,6 @@
 import { projects, type Project } from "@/lib/content";
 import { BeverageMock, CrmMock, VirtuaMock, ErpMock, PathMock, ShopMock } from "./mocks";
+import MoreProjects from "./MoreProjects";
 import { Arrow, SectionHeading } from "./ui";
 
 const mocks: Record<Project["id"], React.ReactNode> = {
@@ -11,23 +12,25 @@ const mocks: Record<Project["id"], React.ReactNode> = {
   shopify: <ShopMock />,
 };
 
+// Phones show this many projects before the "Show more" button
+const SHOWN_ON_PHONES = 3;
+
 export default function Work() {
-  const [lead, ...rest] = projects;
+  const row = (p: Project, i: number) => <ProjectRow key={p.id} project={p} featured={i === 0} flip={i % 2 === 1} />;
+  const more = projects.slice(SHOWN_ON_PHONES);
   return (
-    <section id="work" aria-labelledby="work-title" className="relative scroll-mt-20 bg-paper py-20 sm:py-24">
+    <section id="work" aria-labelledby="work-title" className="relative scroll-mt-20 bg-paper py-14 sm:py-24">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <SectionHeading
           id="work-title"
           kicker="Selected work"
           title="Software people run their day on"
-          lede="A 3D brand site for a Tamil Nadu soft-drink maker, a shoppable-reels app with merchant and super-admin portals, two systems I built alone that are live with real users, the SaaS frontend I led to production, and a storefront for a UK client."
+          lede="A shoppable-reels app with merchant and super-admin portals, a 3D brand site for a Tamil Nadu soft-drink maker, two systems I built alone that are live with real users, the SaaS frontend I led to production, and a storefront for a UK client."
         />
 
-        <div className="mt-16 space-y-6">
-          <ProjectRow project={lead} featured />
-          {rest.map((p, i) => (
-            <ProjectRow key={p.id} project={p} flip={i % 2 === 0} />
-          ))}
+        <div className="mt-10 space-y-6 sm:mt-16">
+          {projects.slice(0, SHOWN_ON_PHONES).map(row)}
+          <MoreProjects count={more.length}>{more.map((p, i) => row(p, i + SHOWN_ON_PHONES))}</MoreProjects>
         </div>
       </div>
     </section>
@@ -47,7 +50,7 @@ function ProjectRow({ project: p, flip = false, featured = false }: { project: P
         <p className="text-sm text-slate">
           {p.kind} <span className="text-mist">for</span> {p.client}
         </p>
-        <h3 id={`p-${p.id}`} className="display mt-3 text-[clamp(1.7rem,1.6vw+1rem,2.4rem)] font-extrabold text-ink" style={{ fontVariationSettings: '"wdth" 86' }}>
+        <h3 id={`p-${p.id}`} className="display mt-3 text-[clamp(1.5rem,1.2vw+1rem,2rem)] font-bold text-ink">
           {p.title}
         </h3>
         <p className="mt-4 max-w-[52ch] text-slate">{p.summary}</p>

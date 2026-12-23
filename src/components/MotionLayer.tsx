@@ -22,8 +22,14 @@ export default function MotionLayer() {
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const els = gsap.utils.toArray<HTMLElement>("[data-reveal]");
       gsap.set(els, { autoAlpha: 0, y: 36 });
-      const show = (batch: Element[]) =>
-        gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.09, overwrite: true });
+      const show = (batch: Element[]) => {
+        // After a jump, one batch holds everything passed on the way. Show those at once,
+        // so the part on screen doesn't wait for its turn behind them.
+        const passed = batch.filter((el) => el.getBoundingClientRect().bottom < 0);
+        const seen = batch.filter((el) => !passed.includes(el));
+        if (passed.length) gsap.set(passed, { autoAlpha: 1, y: 0, overwrite: true });
+        if (seen.length) gsap.to(seen, { autoAlpha: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.09, overwrite: true });
+      };
       // Reveal on the way in, and also for anything a fast jump (nav link, deep link) skipped past,
       // so nothing is left hidden when the reader scrolls back up.
       ScrollTrigger.batch(els, { start: "top 90%", once: true, onEnter: show, onLeave: show, onEnterBack: show });

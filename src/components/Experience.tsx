@@ -8,6 +8,7 @@ import { useGSAP } from "@gsap/react";
 import { experience, profile, skills } from "@/lib/content";
 import { useReducedMotion } from "@/lib/hooks";
 import { ButtonLink, SectionHeading } from "./ui";
+import WhenNear from "./WhenNear";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -64,7 +65,7 @@ export default function Experience() {
   );
 
   return (
-    <section ref={root} id="experience" aria-labelledby="exp-title" className="relative scroll-mt-20 bg-paper py-20 sm:py-24">
+    <section ref={root} id="experience" aria-labelledby="exp-title" className="relative scroll-mt-20 bg-paper py-14 sm:py-24">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-10">
           <SectionHeading
@@ -74,13 +75,15 @@ export default function Experience() {
             lede="Three years in a product team, then sole developer on a live business system. Comfortable owning a codebase, and comfortable in sprints with code review."
           />
           <div data-reveal>
-            <ModelSlot
-              model="typescript"
-              label="3D TypeScript block circled by two orbits of tools: React, Next.js, Tailwind CSS, TanStack Query and JavaScript on one; NestJS, Node.js, PostgreSQL, Prisma, Git and GitHub Actions on the other"
-              className="h-[320px] cursor-grab active:cursor-grabbing sm:h-[380px]"
-              reduced={reduced}
-              camera={{ position: [0, 0.3, 7], fov: 32 }}
-            />
+            <WhenNear className="h-[240px] sm:h-[380px]">
+              <ModelSlot
+                model="typescript"
+                label="3D TypeScript block circled by two orbits of tools: React, Next.js, Tailwind CSS, TanStack Query and JavaScript on one; NestJS, Node.js, PostgreSQL, Prisma, Git and GitHub Actions on the other"
+                className="h-full cursor-grab active:cursor-grabbing"
+                reduced={reduced}
+                camera={{ position: [0, 0.3, 7], fov: 32 }}
+              />
+            </WhenNear>
           </div>
         </div>
 
@@ -99,7 +102,7 @@ export default function Experience() {
                   <span className="text-mist"> in </span>
                   {e.place}
                 </p>
-                <h3 className="display mt-2 text-[1.6rem] font-bold text-ink" style={{ fontVariationSettings: '"wdth" 88' }}>
+                <h3 className="display mt-2 text-[1.3rem] font-bold text-ink">
                   {e.role}
                 </h3>
                 <p className="font-medium text-ink-2">{e.company}</p>
@@ -117,7 +120,7 @@ export default function Experience() {
           </ol>
 
           <aside data-reveal aria-labelledby="skills-title" className="self-start rounded-[28px] border border-line bg-surface p-5 sm:p-9 lg:sticky lg:top-24">
-            <h3 id="skills-title" className="display text-[1.6rem] font-bold text-ink" style={{ fontVariationSettings: '"wdth" 88' }}>
+            <h3 id="skills-title" className="display text-[1.3rem] font-bold text-ink">
               Toolkit
             </h3>
             <dl className="mt-6 space-y-6">

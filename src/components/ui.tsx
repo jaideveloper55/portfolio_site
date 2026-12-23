@@ -55,8 +55,7 @@ export function SectionHeading({
       )}
       <h2
         id={id}
-        className={`display text-[clamp(2.1rem,2.8vw+1rem,3.5rem)] font-extrabold ${light ? "text-white" : "text-ink"}`}
-        style={{ fontVariationSettings: '"wdth" 84' }}
+        className={`display text-[clamp(1.75rem,2.1vw+1rem,2.9rem)] font-bold ${light ? "text-white" : "text-ink"}`}
       >
         {title}
       </h2>

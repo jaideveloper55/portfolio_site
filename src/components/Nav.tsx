@@ -20,7 +20,8 @@ export default function Nav() {
 
   // Highlight the section in the middle of the screen
   useEffect(() => {
-    const ids = links.map((l) => l.href.slice(1));
+    // the FAQ has no menu link; watching it clears the highlight while it's being read
+    const ids = [...links.map((l) => l.href.slice(1)), "faq"];
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -65,7 +66,7 @@ export default function Nav() {
       <nav
         aria-label="Primary"
         className={`mx-auto flex h-14 max-w-[1320px] items-center justify-between rounded-full pl-3 pr-2 transition-all duration-500 ease-out-expo ${
-          scrolled || open ? "border border-line/80 bg-paper/80 shadow-[0_8px_30px_-12px_rgb(15_26_46/0.25)] backdrop-blur-xl" : "border border-transparent"
+          scrolled || open ? "border border-line/80 bg-paper/95 shadow-[0_8px_30px_-12px_rgb(15_26_46/0.25)] backdrop-blur-xl" : "border border-transparent"
         }`}
       >
         <a href="#top" className="group flex shrink-0 items-center gap-2.5 rounded-full pr-2" aria-label="Jai Ganesh T, back to top">

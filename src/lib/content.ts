@@ -82,6 +82,23 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "virtua",
+    title: "Virtua Pay",
+    client: "Virtua Pay",
+    kind: "Shoppable-reels app with merchant and admin portals",
+    summary:
+      "A shopping app where short videos are the store. Customers watch reels, buy tagged products in a tap, subscribe to repeat orders and earn Virtua Coins. I built the mobile app and the two web portals behind it: one for merchants, one for the super admin.",
+    built: [
+      "Mobile app: shoppable reels feed, UPI checkout, subscriptions you can pause or skip, watch-and-earn coins, QR scan to pay and order tracking",
+      "Merchant portal: store setup, products, reels, orders, memberships, coupons, customers, team, insights and payouts",
+      "Super-admin portal: merchant applications, product and reel approvals, payments, payouts, refunds, commissions and audit logs, with role-based access",
+      "Landing page with SEO, AEO and GEO: structured data, sitemap, FAQ answers and llms.txt, so Google and AI tools can read it",
+    ],
+    stack: ["Next.js", "TypeScript", "Ant Design", "TanStack Query", "Prisma", "PostgreSQL", "ECharts"],
+    link: { label: "Visit the landing page", href: "https://virtua-pay.vercel.app" },
+    note: "Private client codebase, walkthrough on request",
+  },
+  {
     id: "royal",
     title: "GoChillz by Royal Beverage",
     client: "Royal Beverage, Tamil Nadu",
@@ -95,22 +112,6 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "React", "three.js", "Tailwind CSS", "Vercel"],
     link: { label: "Visit the live site", href: "https://royal-beverages.vercel.app" },
-  },
-  {
-    id: "virtua",
-    title: "Virtua Pay",
-    client: "Virtua Pay",
-    kind: "Shoppable-reels app with merchant and admin portals",
-    summary:
-      "A shopping app where short videos are the store. Customers watch reels, buy tagged products in a tap, subscribe to repeat orders and earn Virtua Coins. I built the mobile app and the two web portals behind it: one for merchants, one for the super admin.",
-    built: [
-      "Mobile app: shoppable reels feed, UPI checkout, subscriptions you can pause or skip, watch-and-earn coins, QR scan to pay and order tracking",
-      "Merchant portal: store setup, products, reels, orders, memberships, coupons, customers, team, insights and payouts",
-      "Super-admin portal: merchant applications, product and reel approvals, payments, payouts, refunds, commissions and audit logs, with role-based access",
-    ],
-    stack: ["Next.js", "TypeScript", "Ant Design", "TanStack Query", "Prisma", "PostgreSQL", "ECharts"],
-    link: { label: "Visit the landing page", href: "https://virtua-pay.vercel.app" },
-    note: "Private client codebase, walkthrough on request",
   },
   {
     id: "erp",
@@ -170,7 +171,7 @@ export const projects: Project[] = [
   },
 ];
 
-export const services = [
+export const services: { title: string; body: string; proof: string; points?: { term: string; text: string }[] }[] = [
   {
     title: "Business systems",
     body: "CRMs, ERPs, billing and POS, inventory, fee and payment tracking. Built around how your team actually works, with forms that validate before bad data gets in.",
@@ -183,13 +184,23 @@ export const services = [
   },
   {
     title: "Websites that bring in leads",
-    body: "Next.js marketing sites with SEO, AEO and structured data, plus GTM, GA4 and Meta Pixel so you know which ad sent which enquiry.",
+    body: "Fast Next.js marketing sites with GTM, GA4 and Meta Pixel built in, so you know which ad sent which enquiry.",
     proof: "Abroad Scholars site, GoChillz by Royal Beverage",
   },
   {
     title: "Shopify stores",
     body: "Theme customisation, catalogue setup, integrations, and conversion tracking wired to your Meta and Google Ads.",
     proof: "Shalu General Store, UK",
+  },
+  {
+    title: "SEO, AEO and GEO",
+    body: "Help people find you on Google, in answer boxes, and in AI tools like ChatGPT and Gemini. I set up the page structure, structured data, sitemap and clear answers that search engines and AI can read and quote.",
+    proof: "Virtua Pay landing page, Abroad Scholars site",
+    points: [
+      { term: "SEO", text: "Search engines: show up when people search on Google." },
+      { term: "AEO", text: "Answer engines: be the direct answer to a question." },
+      { term: "GEO", text: "Generative engines: get mentioned by AI tools." },
+    ],
   },
 ];
 
@@ -243,3 +254,40 @@ export const skills = [
 ];
 
 export const needs = ["CRM or ERP", "Dashboard", "Website", "Shopify store", "Full-time role", "Something else"] as const;
+
+// Shown in the FAQ section and reused in the structured data and llms.txt.
+// Each answer makes sense by itself, because AI tools quote them one at a time.
+export const faqs = [
+  {
+    q: "Who is Jai Ganesh?",
+    a: "Jai Ganesh T is a frontend developer with full-stack skills, based in Chennai, India. Jai has 3+ years of production React and TypeScript experience, and has built and launched full business systems solo.",
+  },
+  {
+    q: "What can Jai build for a business?",
+    a: "Jai builds CRMs, ERPs with billing and inventory, dashboards, SaaS frontends, marketing websites and Shopify stores. Jai also sets up SEO, AEO and GEO so people can find the site on Google and in AI tools.",
+  },
+  {
+    q: "Is Jai available for full-time roles or freelance projects?",
+    a: "Yes, both. Jai Ganesh is open to full-time developer roles and to freelance projects.",
+  },
+  {
+    q: "Which technologies does Jai use?",
+    a: "Jai works with React, Next.js, TypeScript and Tailwind CSS on the frontend, and NestJS, Node.js, PostgreSQL and Prisma on the backend. GitHub Actions handles deployment, and GTM, GA4 and Meta Pixel handle tracking.",
+  },
+  {
+    q: "How much does a project cost?",
+    a: "The price depends on the screens and features you need. It starts with a 30-minute call, and then Jai sends a written scope with the timeline and a quote before any work begins.",
+  },
+  {
+    q: "What is the difference between SEO, AEO and GEO?",
+    a: "SEO (search engine optimization) helps a site show up in Google results. AEO (answer engine optimization) helps it become the direct answer to a question. GEO (generative engine optimization) helps AI tools like ChatGPT and Gemini mention it.",
+  },
+  {
+    q: "Does Jai work with clients outside Chennai?",
+    a: "Yes. Jai is based in Chennai and has built a Shopify store for a retail client in the UK. Jai works in Indian Standard Time (UTC+5:30).",
+  },
+  {
+    q: "How do I contact Jai Ganesh?",
+    a: `Email ${profile.email}, or call or WhatsApp ${profile.phone}. Jai replies within a day.`,
+  },
+];

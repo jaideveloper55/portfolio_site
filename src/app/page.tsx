@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import Work from "@/components/Work";
 import Services from "@/components/Services";
 import Experience from "@/components/Experience";
+import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import MotionLayer from "@/components/MotionLayer";
@@ -18,6 +19,7 @@ export default function Home() {
         <Work />
         <Services />
         <Experience />
+        <Faq />
         <Contact />
       </main>
       <Footer />

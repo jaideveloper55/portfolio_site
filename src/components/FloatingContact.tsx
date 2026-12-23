@@ -9,7 +9,17 @@ const whatsapp = contactIcons.find((c) => c.slug === "whatsapp")!;
 // Round button fixed to the bottom-right corner. Tap it to see the number with WhatsApp and Call options.
 export default function FloatingContact() {
   const [open, setOpen] = useState(false);
+  const [atContact, setAtContact] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+
+  // On phones and tablets the button would sit on top of the contact form, which already links to WhatsApp
+  useEffect(() => {
+    const el = document.getElementById("contact");
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setAtContact(e.isIntersecting), { rootMargin: "0px 0px -15% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -28,7 +38,12 @@ export default function FloatingContact() {
   const waHref = `https://wa.me/${profile.phoneRaw}?text=${encodeURIComponent("Hi Jai, I saw your portfolio.")}`;
 
   return (
-    <div ref={ref} className="fixed bottom-5 right-5 z-[55] flex flex-col items-end gap-3 sm:bottom-7 sm:right-7">
+    <div
+      ref={ref}
+      className={`fixed bottom-5 right-5 z-[55] flex flex-col items-end gap-3 transition-[opacity,visibility] duration-300 sm:bottom-7 sm:right-7 ${
+        atContact && !open ? "max-lg:invisible max-lg:opacity-0" : ""
+      }`}
+    >
       <div
         id="floating-contact-menu"
         className={`w-[min(17rem,calc(100vw-2.5rem))] origin-bottom-right rounded-2xl border border-line bg-surface p-3 shadow-[0_30px_60px_-25px_rgb(var(--shadow-rgb)/0.55)] transition-[opacity,transform] duration-300 ease-out-expo ${
@@ -44,7 +59,7 @@ export default function FloatingContact() {
             target="_blank"
             rel="noopener noreferrer"
             tabIndex={open ? 0 : -1}
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-3 py-2.5 text-sm font-semibold text-white transition-transform duration-200 hover:scale-[1.03] active:scale-95"
+            className="flex items-center justify-center gap-2 rounded-xl bg-[#0d8549] px-3 py-2.5 text-sm font-semibold text-white transition-transform duration-200 hover:scale-[1.03] active:scale-95"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>
               <path d={whatsapp.path} />
@@ -68,9 +83,9 @@ export default function FloatingContact() {
         aria-expanded={open}
         aria-controls="floating-contact-menu"
         aria-label={open ? "Close contact options" : `Contact Jai: ${profile.phone}`}
-        className="group relative grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_18px_40px_-12px_rgba(37,211,102,0.7)] transition-transform duration-300 ease-out-expo hover:scale-105 active:scale-95"
+        className="group relative grid h-14 w-14 place-items-center rounded-full bg-[#0d8549] text-white shadow-[0_18px_40px_-12px_rgba(13,133,73,0.6)] transition-transform duration-300 ease-out-expo hover:scale-105 active:scale-95"
       >
-        {!open && <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-30 motion-reduce:hidden" aria-hidden />}
+        {!open && <span className="absolute inset-0 animate-ping rounded-full [animation-iteration-count:3] bg-[#0d8549] opacity-30 motion-reduce:hidden" aria-hidden />}
         <span className={`relative transition-transform duration-300 ${open ? "rotate-90" : ""}`} aria-hidden>
           {open ? (
             <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
