@@ -1,15 +1,39 @@
+import Image, { type StaticImageData } from "next/image";
+import abroadScholars from "@/assets/work/abroad-scholars.webp";
+import gochillz from "@/assets/work/gochillz.webp";
+import shaluStore from "@/assets/work/shalu-general-store.webp";
+import virtuaPay from "@/assets/work/virtua-pay.webp";
 import { projects, type Project } from "@/lib/content";
-import { BeverageMock, CrmMock, VirtuaMock, ErpMock, PathMock, ShopMock } from "./mocks";
+import { Chrome, ErpMock, PathMock } from "./mocks";
 import MoreProjects from "./MoreProjects";
 import { Arrow, SectionHeading } from "./ui";
 
-const mocks: Record<Project["id"], React.ReactNode> = {
-  crm: <CrmMock />,
-  virtua: <VirtuaMock />,
-  royal: <BeverageMock />,
-  erp: <ErpMock />,
-  pathmetrics: <PathMock />,
-  shopify: <ShopMock />,
+type Preview = { image: StaticImageData; alt: string; dark?: boolean; caption?: string } | { sketch: React.ReactNode; caption: string };
+
+// Real screenshots of the sites anyone can open. The other two are drawings, and say so, until there are
+// screenshots of them without customer data.
+const previews: Record<Project["id"], Preview> = {
+  virtua: {
+    image: virtuaPay,
+    alt: "Virtua Pay website: the headline “Watch, Shop, Earn, Repeat” beside a phone playing a shoppable reel of a watch, with Virtua Coins around it.",
+    dark: true,
+  },
+  royal: {
+    image: gochillz,
+    alt: "GoChillz website: the headline “Pop the cap. Feel the chill.” beside a 3D bottle of Paneer Soda and a row of flavours to pick from.",
+    dark: true,
+  },
+  erp: { sketch: <ErpMock />, caption: "Simplified sketch, not a screenshot" },
+  pathmetrics: { sketch: <PathMock />, caption: "Simplified sketch, not a screenshot" },
+  crm: {
+    image: abroadScholars,
+    alt: "Abroad Scholars website: the headline “Apply for 2026 Admissions to Top Global Universities” beside a sample offer of admission.",
+    caption: "The marketing site. The CRM itself is private.",
+  },
+  shopify: {
+    image: shaluStore,
+    alt: "Shalu General Store: a search bar and menu above a “Shop By Category” grid of drinks, vapes and snacks.",
+  },
 };
 
 // Phones show this many projects before the "Show more" button
@@ -38,6 +62,7 @@ export default function Work() {
 }
 
 function ProjectRow({ project: p, flip = false, featured = false }: { project: Project; flip?: boolean; featured?: boolean }) {
+  const preview = previews[p.id];
   return (
     <article
       aria-labelledby={`p-${p.id}`}
@@ -93,12 +118,25 @@ function ProjectRow({ project: p, flip = false, featured = false }: { project: P
         )}
       </div>
 
-      <div
-        className={`relative transition-transform duration-700 ease-out-expo group-hover:-translate-y-1.5 group-hover:rotate-[-0.4deg] ${flip ? "lg:order-1" : ""}`}
-        aria-hidden
-      >
-        <div className="relative">{mocks[p.id]}</div>
-      </div>
+      {/* A sketch adds nothing to the text beside it, so screen readers skip it; a screenshot has alt text */}
+      <figure aria-hidden={"sketch" in preview || undefined} className={`min-w-0 ${flip ? "lg:order-1" : ""}`}>
+        <div className="transition-transform duration-700 ease-out-expo group-hover:-translate-y-1.5 group-hover:rotate-[-0.4deg]">
+          {"image" in preview ? (
+            <Chrome title={p.link?.href.replace("https://", "") ?? p.title} dark={preview.dark}>
+              <Image
+                src={preview.image}
+                alt={preview.alt}
+                placeholder="blur"
+                sizes="(min-width: 1320px) 610px, (min-width: 1024px) 45vw, calc(100vw - 5rem)"
+                className="block h-auto w-full"
+              />
+            </Chrome>
+          ) : (
+            preview.sketch
+          )}
+        </div>
+        {preview.caption && <figcaption className="mt-3 text-center text-sm text-mist">{preview.caption}</figcaption>}
+      </figure>
     </article>
   );
 }

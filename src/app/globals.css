@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Laptops with little height, e.g. 1366x768 once the browser's own bars are taken off */
+@custom-variant short (@media (min-width: 64rem) and (max-height: 48.5rem));
+
 /* ───────────────────────── Theme tokens ─────────────────────────
    Light values live in @theme; dark values override the same CSS
    variables under [data-theme="dark"], so every utility (bg-paper,
@@ -11,8 +14,9 @@
   --color-ink: #16181d;
   --color-ink-2: #2a2d35;
   --color-slate: #565b66;
-  --color-mist: #6f7480;
+  --color-mist: #6a6f7a;
   --color-line: #e6e5e1;
+  --color-field: #898d97; /* form field outline: 3:1 against the field, so its edge can be seen */
   --color-cobalt: #4f46e5;
   --color-cobalt-deep: #4338ca;
   --color-cobalt-soft: #eceafd;
@@ -48,6 +52,7 @@
   --color-slate: #a3a6ad;
   --color-mist: #7d818a;
   --color-line: #26282d;
+  --color-field: #666971;
   --color-cobalt: #8b88f8;
   --color-cobalt-deep: #a5a3fb;
   --color-cobalt-soft: #1e1d3a;
@@ -88,6 +93,10 @@ body {
   outline: 2px solid var(--color-cobalt);
   outline-offset: 3px;
   border-radius: 6px;
+}
+/* The accent is too dark to see against the Services band */
+#services :focus-visible {
+  outline-color: #ffffff;
 }
 
 .display {
@@ -134,10 +143,11 @@ body {
   }
 }
 
-/* Hero: pinned scroll story on desktop with motion allowed, static list otherwise */
+/* Hero: pinned scroll story where the whole intro fits on screen and motion is allowed, static list otherwise.
+   Same query as PINNED in Hero.tsx. */
 .only-static { display: block; }
 .only-pinned { display: none; }
-@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 64em) and (min-height: 40em) and (prefers-reduced-motion: no-preference) {
   .only-static { display: none; }
   .only-pinned { display: block; }
 }
@@ -255,54 +265,4 @@ body {
   15% { opacity: 1; }
   85% { opacity: 1; }
   100% { top: 100%; opacity: 0; }
-}
-
-/* Work: GoChillz preview The bottle pours through each flavour while bubbles rise */
-.bev-name {
-  opacity: 0;
-}
-.bev-name:first-child {
-  opacity: 1;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .bev-liquid {
-    animation: bev-liquid 15s ease-in-out infinite;
-  }
-  .bev-name {
-    animation: bev-name 15s ease-in-out infinite both;
-  }
-  .bev-bubble {
-    transform-box: fill-box;
-    animation: bev-bubble 3s ease-in infinite;
-  }
-}
-@keyframes bev-liquid {
-  0%, 17% { fill: #e98aaa; }
-  20%, 37% { fill: #e9cf55; }
-  40%, 57% { fill: #6d5ccc; }
-  60%, 77% { fill: #f08a2c; }
-  80%, 97% { fill: #7a3b22; }
-  100% { fill: #e98aaa; }
-}
-@keyframes bev-name {
-  0% { opacity: 0; transform: translateY(4px); }
-  3%, 18% { opacity: 1; transform: translateY(0); }
-  21%, 100% { opacity: 0; transform: translateY(-4px); }
-}
-@keyframes bev-bubble {
-  0% { transform: translateY(0); opacity: 0; }
-  20% { opacity: 0.7; }
-  100% { transform: translateY(-105px); opacity: 0; }
-}
-
-/* Work: Virtua preview. The payments line draws itself */
-@media (prefers-reduced-motion: no-preference) {
-  .virtua-line {
-    stroke-dasharray: 1;
-    animation: virtua-draw 3.2s var(--ease-out-expo) infinite alternate;
-  }
-}
-@keyframes virtua-draw {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
 }

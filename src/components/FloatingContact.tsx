@@ -12,7 +12,8 @@ export default function FloatingContact() {
   const [atContact, setAtContact] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
-  // On phones and tablets the button would sit on top of the contact form, which already links to WhatsApp
+  // Steps aside at the contact section, which already links to WhatsApp. Left on, it covers the form on phones
+  // and the footer's "Back to top" on laptops.
   useEffect(() => {
     const el = document.getElementById("contact");
     if (!el) return;
@@ -41,7 +42,7 @@ export default function FloatingContact() {
     <div
       ref={ref}
       className={`fixed bottom-5 right-5 z-[55] flex flex-col items-end gap-3 transition-[opacity,visibility] duration-300 sm:bottom-7 sm:right-7 ${
-        atContact && !open ? "max-lg:invisible max-lg:opacity-0" : ""
+        atContact && !open ? "invisible opacity-0" : ""
       }`}
     >
       <div

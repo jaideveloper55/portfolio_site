@@ -165,7 +165,9 @@ function Slab({
 
 function Stack({ progress, active, reduced }: { progress: Ref; active: Ref; reduced: boolean }) {
   const root = useRef<Group>(null);
-  const narrow = useThree((s) => s.size.width < 560);
+  // At its widest (top layer slid out, icons enlarged) the stack spans about 7.2 units. Narrower canvases
+  // shrink the whole stack to fit, so icons aren't cut off at the edges.
+  const fit = useThree((s) => Math.min(1, s.viewport.width / 7.2));
 
   useFrame((state, dt) => {
     if (!root.current) return;
@@ -178,7 +180,7 @@ function Stack({ progress, active, reduced }: { progress: Ref; active: Ref; redu
   });
 
   return (
-    <group ref={root} rotation={[0, -0.62, 0]} position={[0, 0.05, 0]} scale={narrow ? 0.98 : 1}>
+    <group ref={root} rotation={[0, -0.62, 0]} position={[0, 0.05, 0]} scale={fit}>
       {SLABS.map((_, i) => (
         <Slab key={i} index={i} progress={progress} active={active} reduced={reduced} />
       ))}

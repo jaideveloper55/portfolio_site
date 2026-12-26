@@ -3,7 +3,7 @@
 export const profile = {
   name: "Jai Ganesh T",
   shortName: "Jai Ganesh",
-  role: "Frontend developer, full-stack capable",
+  role: "Frontend Developer & Full Stack Engineer",
   location: "Chennai, India",
   timezone: "IST (UTC+5:30)",
   email: "jaideveloper2023@gmail.com",
@@ -95,7 +95,7 @@ export const projects: Project[] = [
       "Landing page with SEO, AEO and GEO: structured data, sitemap, FAQ answers and llms.txt, so Google and AI tools can read it",
     ],
     stack: ["Next.js", "TypeScript", "Ant Design", "TanStack Query", "Prisma", "PostgreSQL", "ECharts"],
-    link: { label: "Visit the landing page", href: "https://virtua-pay.vercel.app" },
+    link: { label: "Visit the landing page", href: "https://virtuapayments.com" },
     note: "Private client codebase, walkthrough on request",
   },
   {
@@ -260,7 +260,7 @@ export const needs = ["CRM or ERP", "Dashboard", "Website", "Shopify store", "Fu
 export const faqs = [
   {
     q: "Who is Jai Ganesh?",
-    a: "Jai Ganesh T is a frontend developer with full-stack skills, based in Chennai, India. Jai has 3+ years of production React and TypeScript experience, and has built and launched full business systems solo.",
+    a: "Jai Ganesh T is a frontend developer and full stack engineer based in Chennai, India. Jai has 3+ years of production React and TypeScript experience, and has built and launched full business systems solo.",
   },
   {
     q: "What can Jai build for a business?",

@@ -17,6 +17,10 @@ import { techByLayer } from "@/lib/techStack";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
+// Where the hero pins and plays as you scroll: wide enough for two columns and tall enough to show the whole intro.
+// Anywhere smaller the page just scrolls, so nothing can end up cut off. Same query as .only-pinned in globals.css.
+const PINNED = "(min-width: 64em) and (min-height: 40em) and (prefers-reduced-motion: no-preference)";
+
 const StackScene = dynamic(() => import("./three/StackScene"), { ssr: false });
 
 const usedIn: Record<string, string> = {
@@ -103,6 +107,9 @@ export default function Hero() {
 
       // One orchestrated entrance: the name rises letter by letter while everything else settles in.
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // On a slow connection the text has been readable for a while by now. Hiding it just to animate it in looks like a flicker.
+        const painted = performance.getEntriesByName("first-contentful-paint")[0]?.startTime;
+        if (painted !== undefined && performance.now() - painted > 500) return;
         const split = SplitText.create(".hero-name", { type: "chars", mask: "chars" });
         const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
         tl.from(".hero-fade", { autoAlpha: 0, y: 16, duration: 0.9, stagger: 0.06 }, 0.1)
@@ -114,13 +121,13 @@ export default function Hero() {
       });
 
       // Desktop: pin the hero and take the stack apart layer by layer.
-      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+      mm.add(PINNED, () => {
         const steps = gsap.utils.toArray<HTMLElement>(".layer-step");
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: root.current,
             start: "top top",
-            end: "+=240%",
+            end: "+=140%",
             pin: true,
             scrub: 0.6,
             onUpdate: (self) => {
@@ -161,9 +168,10 @@ export default function Hero() {
 
   return (
     <section ref={root} id="top" aria-label="Introduction" className="relative overflow-hidden bg-paper">
-      <div className="relative mx-auto grid min-h-dvh max-w-[1320px] grid-cols-1 items-center gap-4 px-5 pb-10 pt-24 sm:px-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] md:gap-6 md:pb-6 md:pt-20 lg:gap-10">
-        {/* Left column: intro, then (desktop) the four layer steps occupy the same space */}
-        <div className="relative md:min-h-[540px] md:self-stretch md:py-8">
+      <div className="relative mx-auto grid min-h-dvh max-w-[1320px] grid-cols-1 items-center gap-4 px-5 pb-10 pt-24 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-10 lg:pb-6 lg:pt-20">
+        {/* Left column: intro, then (desktop) the four layer steps occupy the same space.
+            `short:` tightens the spacing on low laptop screens so the stats row stays on screen. */}
+        <div className="relative lg:min-h-[540px] lg:self-stretch lg:py-8 short:min-h-0 short:py-0">
           <div className="hero-intro relative z-10 flex h-full flex-col justify-center">
             <p className="hero-fade inline-flex items-center gap-2 self-start whitespace-nowrap rounded-full border border-line bg-surface px-3 py-1 text-[0.8rem] text-slate">
               <span className="relative flex h-2 w-2">
@@ -175,32 +183,38 @@ export default function Hero() {
             </p>
 
             <h1 className="sr-only">
-              {profile.name}, {profile.role}. I build the whole product, from database to deployed.
+              {profile.name}, {profile.role}, in {profile.location}. I build the whole product, from database to deployed.
             </h1>
-            <p aria-hidden className="hero-fade mt-7 text-[1.05rem] font-medium text-slate">
+            <p aria-hidden className="hero-fade mt-7 text-[1.05rem] font-medium text-slate short:hidden">
               Hi, I&apos;m
             </p>
             <p
               aria-hidden
-              className="hero-name wordmark mt-1 whitespace-nowrap text-[clamp(2.6rem,3.4vw+1rem,4.25rem)] text-ink"
+              className="hero-name wordmark mt-1 whitespace-nowrap text-[clamp(2.6rem,3.4vw+1rem,4.25rem)] text-ink short:mt-4 short:text-[3rem]"
             >
               Jai Ganesh
             </p>
-            <p aria-hidden className="hero-fade display mt-3 text-[clamp(1.2rem,0.9vw+0.9rem,1.75rem)] font-semibold leading-[1.3] text-ink-2">
+            {/* One line, with a smaller size where the column is narrow. On phones the city gets its own line. */}
+            <p aria-hidden className="hero-fade mt-2 text-[0.95rem] font-medium text-slate sm:text-[1.05rem] lg:text-[0.95rem] xl:text-[1.05rem] short:mt-1">
+              {profile.role}
+              <span className="max-sm:hidden"> · </span>
+              <span className="max-sm:block">{profile.location}</span>
+            </p>
+            <p aria-hidden className="hero-fade display mt-3 text-[clamp(1.2rem,0.9vw+0.9rem,1.75rem)] font-semibold leading-[1.3] text-ink-2 short:mt-2">
               I build <Rotator key={mode} words={rotating[mode]} reduced={reduced} />
               <br />
               from database to deployed.
             </p>
 
-            <div className="hero-fade mt-7">
+            <div className="hero-fade mt-7 short:mt-4">
               <ModeSwitch />
             </div>
 
-            <p className="hero-rise mt-4 max-w-[50ch] text-[1rem] leading-relaxed text-slate sm:text-[1.05rem]" aria-live="polite">
+            <p className="hero-rise mt-4 max-w-[50ch] text-[1rem] leading-relaxed text-slate sm:text-[1.05rem] short:mt-3 short:text-[1rem]" aria-live="polite">
               <span className="hero-lede block">{copy.lede}</span>
             </p>
 
-            <div className="hero-fade mt-6 flex flex-wrap gap-3">
+            <div className="hero-fade mt-6 flex flex-wrap gap-3 short:mt-4">
               <ButtonLink href={copy.primary.href} variant="solid" download={copy.primary.href.endsWith(".pdf") || undefined}>
                 {copy.primary.label}
               </ButtonLink>
@@ -209,7 +223,7 @@ export default function Hero() {
               </ButtonLink>
             </div>
 
-            <dl className="hero-fade mt-8 grid max-w-lg grid-cols-3 divide-x divide-line border-t border-line pt-4">
+            <dl className="hero-fade mt-8 grid max-w-lg grid-cols-3 divide-x divide-line border-t border-line pt-4 short:mt-4 short:pt-3">
               {facts.map((f) => (
                 <div key={f.label} className="px-4 first:pl-0">
                   <dt className="sr-only">{f.label}</dt>
@@ -219,8 +233,8 @@ export default function Hero() {
               ))}
             </dl>
 
-            {/* Phones: the whole stack as a scrolling strip */}
-            <div className="hero-fade mt-8 md:hidden">
+            {/* Phones and tablets: the whole stack as a scrolling strip */}
+            <div className="hero-fade mt-8 lg:hidden">
               <p className="mb-3 text-sm text-mist">Tools I ship with</p>
               <TechMarquee />
             </div>
@@ -244,22 +258,23 @@ export default function Hero() {
           </ol>
         </div>
 
-        {/* Right column: 3D stack with each layer's tools orbiting it */}
-        <div className="hero-stage relative h-[46vh] min-h-[340px] md:h-[min(80vh,740px)]">
+        {/* Right column: 3D stack with each layer's tools orbiting it. Runs into the side padding so the orbits have room. */}
+        <div className="hero-stage relative h-[46vh] min-h-[340px] lg:-ml-4 lg:-mr-8 lg:h-[min(80vh,740px)]">
           <WhenNear className="absolute inset-0" margin="0px">
             <StackScene className="absolute inset-0" progress={progress} active={active} reduced={reduced} />
           </WhenNear>
         </div>
       </div>
 
-      <div className="scroll-hint only-pinned pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 text-center text-[0.8rem] text-mist">
+      {/* Centred on the page, or under the stack on narrower laptops, where the stats row reaches the middle */}
+      <div className="scroll-hint only-pinned pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 text-center text-[0.8rem] text-mist max-xl:left-[74%]">
         Scroll to take it apart
         <span className="mx-auto mt-2 block h-7 w-px overflow-hidden bg-line">
           <span className="block h-1/2 w-px animate-[drip_1.8s_ease-in-out_infinite] bg-cobalt" />
         </span>
       </div>
 
-      {/* Mobile / reduced motion: the same story as a plain list */}
+      {/* Wherever the hero doesn't pin: the same story as a plain list */}
       <div className="only-static mx-auto max-w-[1320px] px-5 pb-16 sm:px-8">
         <h2 className="display text-[1.75rem] font-bold text-ink">How I build</h2>
         <ol className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">

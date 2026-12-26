@@ -69,10 +69,10 @@ export default function Nav() {
           scrolled || open ? "border border-line/80 bg-paper/95 shadow-[0_8px_30px_-12px_rgb(15_26_46/0.25)] backdrop-blur-xl" : "border border-transparent"
         }`}
       >
-        <a href="#top" className="group flex shrink-0 items-center gap-2.5 rounded-full pr-2" aria-label="Jai Ganesh T, back to top">
+        <a href="#top" className="group flex shrink-0 items-center gap-2.5 rounded-full pr-2" aria-label="JG Jai Ganesh T, back to top">
           <span className="wordmark grid h-9 w-9 place-items-center rounded-full bg-ink text-[0.95rem] text-on-ink transition-transform duration-500 ease-spring group-hover:rotate-[-8deg] group-hover:scale-105" style={{ letterSpacing: "-0.04em" }}>
             JG
-          </span>
+          </span>{" "}
           <span className="hidden text-[0.95rem] font-semibold text-ink sm:block">Jai Ganesh T</span>
         </a>
 
@@ -96,7 +96,7 @@ export default function Nav() {
           <ThemeToggle />
           <a
             href={cta.href}
-            className="hidden h-10 items-center rounded-full bg-ink px-5 text-[0.9rem] font-semibold text-on-ink transition-[background-color,color,transform] duration-300 ease-out-expo hover:-translate-y-0.5 hover:bg-cobalt hover:text-on-cobalt sm:inline-flex"
+            className="hidden h-10 items-center rounded-full bg-cobalt px-5 text-[0.9rem] font-semibold text-on-cobalt transition-[background-color,transform] duration-300 ease-out-expo hover:-translate-y-0.5 hover:bg-cobalt-deep sm:inline-flex"
           >
             {cta.label}
           </a>
@@ -133,7 +133,7 @@ export default function Nav() {
         <a
           href={cta.href}
           onClick={() => setOpen(false)}
-          className="mt-2 flex h-12 items-center justify-center rounded-full bg-ink font-semibold text-on-ink"
+          className="mt-2 flex h-12 items-center justify-center rounded-full bg-cobalt font-semibold text-on-cobalt"
         >
           {cta.label}
         </a>

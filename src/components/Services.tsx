@@ -34,16 +34,17 @@ export default function Services() {
           </div>
         </div>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] border border-white/10 bg-white/10 sm:grid-cols-2">
+        {/* The grid fades in as one piece: its light background draws the lines between cards, so a card still waiting to appear would show as a grey block */}
+        <div data-reveal className="mt-14 grid gap-px overflow-hidden rounded-[28px] border border-white/10 bg-white/10 sm:grid-cols-2">
           {services.map((s) => (
-            <div key={s.title} data-reveal className="bg-night p-7 transition-colors duration-500 hover:bg-night-2 sm:p-9 sm:last:odd:col-span-2 sm:last:odd:grid sm:last:odd:grid-cols-2 sm:last:odd:gap-x-18">
+            <div key={s.title} className="bg-night p-7 transition-colors duration-500 hover:bg-night-2 sm:p-9 sm:last:odd:col-span-2 sm:last:odd:grid sm:last:odd:grid-cols-2 sm:last:odd:gap-x-18">
               <div>
                 <h3 className="display text-[1.3rem] font-bold text-white">
                   {s.title}
                 </h3>
                 <p className="mt-3 max-w-[48ch] text-white/65">{s.body}</p>
                 <p className="mt-6 text-sm text-white/80">
-                  <span className="text-white/40">Built before: </span>
+                  <span className="text-white/55">Built before: </span>
                   {s.proof}
                 </p>
               </div>
@@ -80,7 +81,7 @@ export default function Services() {
             ))}
           </ol>
           <div className="mt-12 flex flex-wrap gap-3">
-            <ButtonLink href="#contact" variant="light">
+            <ButtonLink href="#contact" variant="solid">
               Tell me about your project
             </ButtonLink>
             <ButtonLink href={`https://wa.me/917448748233`} variant="outline-light">

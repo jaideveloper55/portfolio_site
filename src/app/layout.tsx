@@ -28,18 +28,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f7f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#0e0f12" },
-  ],
+  themeColor: "#0e0f12",
 };
 
-// Runs before first paint: saved choice, else the OS setting. Prevents a light flash in dark mode.
-const themeScript = `(function(){try{var t=localStorage.getItem("jg-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}})()`;
+// The page is dark unless the reader picked light before. Runs before first paint, so they don't see a dark flash.
+const themeScript = `try{if(localStorage.getItem("jg-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={poppins.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={poppins.variable} data-theme="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
       {/* browser extensions (e.g. ColorZilla) add attributes to <body> before React loads */}
       <body className="min-h-dvh" suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

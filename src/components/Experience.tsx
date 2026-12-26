@@ -72,7 +72,7 @@ export default function Experience() {
             id="exp-title"
             kicker="For recruiters"
             title="Experience"
-            lede="Three years in a product team, then sole developer on a live business system. Comfortable owning a codebase, and comfortable in sprints with code review."
+            lede="Nearly three years in a product team, then sole developer on a live business system. Comfortable owning a codebase, and comfortable in sprints with code review."
           />
           <div data-reveal>
             <WhenNear className="h-[240px] sm:h-[380px]">

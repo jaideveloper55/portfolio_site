@@ -1,11 +1,11 @@
 import type { AnchorHTMLAttributes } from "react";
 
-type Variant = "solid" | "ghost" | "light" | "outline-light";
+type Variant = "solid" | "ghost" | "outline-light";
 
+// The accent colour means "main action" everywhere; black is only for things that are selected
 const styles: Record<Variant, string> = {
-  solid: "bg-ink text-on-ink hover:bg-cobalt hover:text-on-cobalt shadow-[0_1px_0_rgb(255_255_255/0.15)_inset,0_8px_24px_-12px_rgb(var(--shadow-rgb)/0.6)]",
+  solid: "bg-cobalt text-on-cobalt hover:bg-cobalt-deep shadow-[0_1px_0_rgb(255_255_255/0.15)_inset,0_8px_24px_-12px_rgb(var(--shadow-rgb)/0.6)]",
   ghost: "border border-ink/15 bg-surface/60 text-ink hover:border-ink/40 hover:bg-surface backdrop-blur",
-  light: "bg-white text-[#16181d] hover:bg-cobalt hover:text-on-cobalt",
   "outline-light": "border border-white/25 text-white hover:border-white/60 hover:bg-white/5",
 };
 

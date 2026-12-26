@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { needs, profile } from "@/lib/content";
 import { useReducedMotion } from "@/lib/hooks";
 import { useMode } from "./ModeProvider";
@@ -11,6 +11,7 @@ import WhenNear from "./WhenNear";
 const ModelSlot = dynamic(() => import("./three/ModelSlot"), { ssr: false });
 
 type Need = (typeof needs)[number];
+type Problem = { field: "name" | "email" | "message"; text: string };
 
 export default function Contact() {
   const { mode } = useMode();
@@ -20,7 +21,8 @@ export default function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<Problem | null>(null);
+  const [submitted, setSubmitted] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
 
   // Follow the hiring / project switch until the reader picks something themselves
@@ -30,32 +32,53 @@ export default function Contact() {
     if (!touched) setNeed(mode === "hire" ? "Full-time role" : "CRM or ERP");
   }, [mode, touched]);
 
-  const isRole = need === "Full-time role";
+  // The "almost done" panel opens under the button, which on a small laptop can be below the screen
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (submitted) panel.current?.scrollIntoView({ block: "nearest" });
+  }, [submitted]);
 
-  function submit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!name.trim()) return setError("Add your name so I know who I'm replying to.");
-    if (!/^\S+@\S+\.\S+$/.test(email)) return setError("Add an email address I can reply to, like name@company.com.");
-    if (message.trim().length < 10) return setError(isRole ? "Add a line about the role." : "Add a line about what you need built.");
-    setError(null);
-    const subject = isRole ? `Role for Jai: ${name}` : `Project enquiry (${need}): ${name}`;
-    const body = `${message}\n\n${name}\n${email}`;
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setStatus("Your email app is open with the message ready. Press send there.");
+  const isRole = need === "Full-time role";
+  const subject = isRole ? `Role for Jai: ${name}` : `Project enquiry (${need}): ${name}`;
+  const body = `${message}\n\n${name}\n${email}`;
+
+  function findProblem(): Problem | null {
+    if (!name.trim()) return { field: "name", text: "Add your name so I know who I'm replying to." };
+    if (!/^\S+@\S+\.\S+$/.test(email)) return { field: "email", text: "Add an email address I can reply to, like name@company.com." };
+    if (message.trim().length < 10) return { field: "message", text: isRole ? "Add a line about the role." : "Add a line about what you need built." };
+    return null;
   }
 
-  async function copyEmail() {
+  function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const problem = findProblem();
+    setError(problem);
+    // A page can't tell whether an email app really opened, so the form never claims the message was sent.
+    // It says what to do next and offers other ways to send the same text.
+    setSubmitted(!problem);
+    if (problem) {
+      const input = e.currentTarget.elements.namedItem(problem.field);
+      if (input instanceof HTMLElement) input.focus();
+      return;
+    }
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  async function copy(text: string, done: string, blocked: string) {
     try {
-      await navigator.clipboard.writeText(profile.email);
-      setStatus("Email address copied.");
+      await navigator.clipboard.writeText(text);
+      setStatus(done);
     } catch {
-      setStatus(`Copy this address: ${profile.email}`);
+      setStatus(blocked);
     }
     window.setTimeout(() => setStatus(null), 3500);
   }
 
+  const invalid = (f: Problem["field"]) => (error?.field === f ? { "aria-invalid": true, "aria-describedby": `${uid}-err` } : {});
+
+  // 16px text: iPhones zoom the whole page when a field with smaller text is tapped
   const field =
-    "mt-2 block w-full rounded-2xl border border-line bg-surface px-4 py-3.5 text-ink placeholder:text-mist transition-colors focus:border-cobalt focus:outline-none focus:ring-4 focus:ring-cobalt/15";
+    "mt-2 block w-full rounded-2xl border border-field bg-surface px-4 py-3.5 text-base font-normal text-ink placeholder:text-mist transition-colors focus:border-cobalt focus:outline-none focus:ring-4 focus:ring-cobalt/15";
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative scroll-mt-20 overflow-hidden bg-paper pb-16 pt-20 sm:pt-24">
@@ -90,7 +113,7 @@ export default function Contact() {
                   </a>
                   <button
                     type="button"
-                    onClick={copyEmail}
+                    onClick={() => copy(profile.email, "Email address copied.", `Copy this address: ${profile.email}`)}
                     className="shrink-0 rounded-full border border-line px-3 py-1 text-[0.8rem] text-slate transition-colors hover:border-ink/40 hover:text-ink"
                   >
                     Copy
@@ -136,7 +159,6 @@ export default function Contact() {
           <form
             noValidate
             onSubmit={submit}
-            aria-describedby={error ? `${uid}-err` : undefined}
             data-reveal
             className="self-start rounded-[28px] border border-line bg-surface/80 p-6 shadow-[0_30px_80px_-40px_rgb(var(--shadow-rgb)/0.35)] backdrop-blur sm:p-9"
           >
@@ -173,12 +195,14 @@ export default function Contact() {
             <div className="mt-7 grid gap-5 sm:grid-cols-2">
               <label className="block text-sm font-semibold text-ink">
                 Your name
-                <input className={field} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder="Arjun Kumar" />
+                <input className={field} name="name" {...invalid("name")} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder="Arjun Kumar" />
               </label>
               <label className="block text-sm font-semibold text-ink">
                 Email
                 <input
                   className={field}
+                  name="email"
+                  {...invalid("email")}
                   type="email"
                   inputMode="email"
                   value={email}
@@ -193,6 +217,8 @@ export default function Contact() {
               {isRole ? "About the role" : "About the project"}
               <textarea
                 className={`${field} min-h-[150px] resize-y`}
+                name="message"
+                {...invalid("message")}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder={
@@ -205,7 +231,7 @@ export default function Contact() {
 
             {error && (
               <p id={`${uid}-err`} role="alert" className="mt-4 rounded-xl bg-amber/15 px-4 py-3 text-[0.92rem] text-ink">
-                {error}
+                {error.text}
               </p>
             )}
 
@@ -216,6 +242,32 @@ export default function Contact() {
               Write the email
             </button>
             <p className="mt-3 text-center text-[0.82rem] text-mist">Opens your email app with everything filled in.</p>
+
+            <div role="status">
+              {submitted && (
+                <div ref={panel} className="mt-5 scroll-mb-8 rounded-2xl border border-line bg-paper p-5">
+                  <p className="font-semibold text-ink">Almost done. Press send in your email app.</p>
+                  <p className="mt-1 text-[0.92rem] text-slate">Nothing opened? Send the same message another way:</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <a
+                      href={`https://wa.me/${profile.phoneRaw}?text=${encodeURIComponent(`${subject}\n\n${body}`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center rounded-full bg-[#0d8549] px-5 text-[0.92rem] font-semibold text-white"
+                    >
+                      Send on WhatsApp
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => copy(`${subject}\n\n${body}`, "Message copied.", "Copying is blocked here. Select the text in the form instead.")}
+                      className="inline-flex min-h-11 items-center rounded-full border border-field px-5 text-[0.92rem] font-semibold text-ink transition-colors hover:border-ink"
+                    >
+                      Copy message
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
           </form>
         </div>
       </div>

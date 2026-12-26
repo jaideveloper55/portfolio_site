@@ -1,5 +1,8 @@
 import { profile } from "@/lib/content";
 
+// 44px tall so they are easy to tap; the negative margin keeps the footer itself slim
+const link = "-my-3 inline-flex min-h-11 items-center hover:text-ink";
+
 export default function Footer() {
   return (
     <footer className="border-t border-line bg-paper">
@@ -9,17 +12,17 @@ export default function Footer() {
         </p>
         <ul className="flex gap-5">
           <li>
-            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" className={link}>
               GitHub
             </a>
           </li>
           <li>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={link}>
               LinkedIn
             </a>
           </li>
           <li>
-            <a href="#top" className="hover:text-ink">
+            <a href="#top" className={link}>
               Back to top
             </a>
           </li>

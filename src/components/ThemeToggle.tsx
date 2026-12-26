@@ -1,22 +1,18 @@
 "use client";
 
 import { useEffect, useId } from "react";
-import { setTheme, storedTheme, useTheme } from "@/lib/theme";
+import { setTheme, useTheme } from "@/lib/theme";
 
-/** Sun ⇄ moon toggle. Follows the OS setting until the reader picks a theme. */
+/** Sun ⇄ moon toggle. The site opens dark; a reader who switches gets their choice back next time. */
 export default function ThemeToggle({ className = "" }: { className?: string }) {
   const theme = useTheme();
   const dark = theme === "dark";
   const maskId = `moon-${useId().replace(/:/g, "")}`;
 
+  // Phone browsers tint their top bar with this, so keep it the same colour as the page
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => {
-      if (!storedTheme()) setTheme(mq.matches ? "dark" : "light", undefined, false);
-    };
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0e0f12" : "#f7f7f5");
+  }, [dark]);
 
   return (
     <button

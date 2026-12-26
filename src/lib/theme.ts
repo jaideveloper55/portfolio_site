@@ -17,32 +17,21 @@ function subscribe(cb: () => void) {
 
 /** The theme currently on <html data-theme>. Works inside the three.js canvas too. */
 export function useTheme(): Theme {
-  return useSyncExternalStore(subscribe, read, () => "light");
-}
-
-export function storedTheme(): Theme | null {
-  try {
-    const t = window.localStorage.getItem(KEY);
-    return t === "light" || t === "dark" ? t : null;
-  } catch {
-    return null;
-  }
+  return useSyncExternalStore(subscribe, read, () => "dark");
 }
 
 /**
  * Switch theme. With motion allowed and View Transitions supported, the new theme
  * grows as a circle out of the point the reader clicked.
  */
-export function setTheme(next: Theme, origin?: { x: number; y: number }, persist = true) {
+export function setTheme(next: Theme, origin?: { x: number; y: number }) {
   const root = document.documentElement;
   const apply = () => {
     root.dataset.theme = next;
   };
-  if (persist) {
-    try {
-      window.localStorage.setItem(KEY, next);
-    } catch {}
-  }
+  try {
+    window.localStorage.setItem(KEY, next);
+  } catch {}
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
